@@ -1,4 +1,5 @@
-
+"use client";
+import{ useState } from "react";
 import A_href from "./components/A_href";
 import Button from "./components/Button";
 import H2 from "./components/H2";
@@ -10,8 +11,47 @@ import P3 from "./components/P3";
 import Strong from "./components/Strong";
 
 
+export default function Page() {
+  const [plan, setPlan] = useState("Annual Plan");
+  const [price, setPrice] = useState("$59.99/year");
 
-export default function page() {
+  const [visible, setVisible] = useState(true);
+
+  
+  const handleCancel = () => {
+    if (confirm("Are you sure you want to cancel?")) {
+      setVisible(false);
+    }
+  };
+
+  
+  const handleChangePlan = () => {
+    const input = prompt("Enter a new plan: 'monthly' or 'yearly or 'weekly'");
+    if (input === "monthly") {
+      setPlan("Monthly Plan");
+      setPrice("$9.99/month");
+    } else if (input === "yearly") {
+      setPlan("Annual Plan");
+      setPrice("$59.99/year");
+      } else if (input === "weekly") {
+    setPlan("Weekly Plan");
+    setPrice("$19.99/week");
+    } else {
+      alert("Invalid plan");
+    }
+  };
+
+  
+  const handlePayment = () => {
+    alert("Payment successful!");
+  };
+
+  
+  if (!visible) {
+    return null;
+  }
+
+
   return (
     <main className="bg-[#eef5fc] h-screen flex justify-center items-center font-[Inter]">
    
@@ -31,15 +71,14 @@ export default function page() {
                      className="w-[60px] mr-[10px]"/>
 
                     <div className="text-right mt-[10px] mr-[10px] text-black font-bold ">
-                        <Strong>Annual Plan</Strong>
-                        <P2>$59.99/year</P2>
+                        <Strong> {plan} </Strong>
+                        <P2>{price} </P2>
                     </div>
-                    <A_href className="text-[#007BFF] text-[15px] underline font-bold">Change</A_href>
+                    <A_href onClick={handleChangePlan} className="text-[#007BFF] text-[15px] underline font-bold">Change</A_href>
                 </div>
                
-               <Button className="btn bg-blue-500 hover:bg-black text-white text-[15px] w-full rounded-[10px] py-[5px] px-[10px] cursor-pointer style={{ boxShadow: '0 4px 10px rgba(0, 0, 0, 0.15)' }}
-">Proceed to Payment</Button>
-                <P3 className="cancel text-[#3516d3] hover:text-black mt-[10px] cursor-pointer text-[15px]">Cancel Order</P3>
+               <Button onClick={handlePayment} className="btn bg-blue-500 hover:bg-black text-white text-[15px] w-full rounded-[10px] py-[5px] px-[10px] cursor-pointer ">Proceed to Payment</Button>
+                <P3 onClick={handleCancel} className="cancel text-[#3516d3] hover:text-black mt-[10px] cursor-pointer text-[15px]">Cancel Order</P3>
             </div>
         </div>
     </div>
